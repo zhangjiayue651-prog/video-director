@@ -1,4 +1,4 @@
-# TVC Director 2.1 · AI 商业广告导演
+# TVC Director 3.1 · AI 商业广告导演
 
 在 Codex 里用中文策划一支广告，或只解决眼前的一个问题，例如给同一只香水瓶试三种极繁风格、设计两个镜头之间的转场，或检查成片中的产品变形。
 
@@ -26,7 +26,7 @@
 
 ```bash
 mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
-git clone https://github.com/zhangjiayue651-prog/tvc-director.git "${CODEX_HOME:-$HOME/.codex}/skills/tvc-director"
+git clone https://github.com/zhangjiayue651-prog/video-director.git "${CODEX_HOME:-$HOME/.codex}/skills/tvc-director"
 ```
 
 打开新对话，输入 `$tvc-director` 试用。若未出现，检查有无多套一层目录，确认 `SKILL.md` 与 `references/`、`agents/`、`scripts/` 同级，然后重启 Codex。只复制主文件会缺少参考库。
@@ -41,7 +41,16 @@ git clone https://github.com/zhangjiayue651-prog/tvc-director.git "${CODEX_HOME:
 | 两张正式关键帧 | $tvc-director 写 5 秒首尾帧视频提示词，标清运镜、动作、收势和失败时的剪辑方案。不提交生成。 |
 | 成片 | $tvc-director 按时码检查产品外形、光线和动作衔接，只列需要返工的镜头。 |
 
-整片默认分步确认。依次完成简报、提案、定调、分镜与声音、资产、铅笔分镜、关键帧、分段视频、审片、交付。可以说“确认 S01 和 S02，只修改 S03 的运镜”，也可以直接指定只做某个环节。批准创意不等于同意批量付费生成。
+## 两种模式
+
+- **模式 1 · 全流程**　每步执行前确认。前四步分别提供 A、B、C 三个方案，选定后展开。后六步逐步确认执行计划，关键帧按需制作。
+- **模式 2 · 从指定步骤开始**　可以只做一步，也可以指定从哪一步继续到交付。
+
+> $tvc-director 模式 1，为我的香水制作 30 秒广告，从需求分析开始。
+
+> $tvc-director 模式 2，从第 6 步开始，只画黑白分镜，附剧情和俯视运镜图。
+
+参阅[执行规则](references/standard.md)和[八模块提示词模板](references/prompt.md)。方案选择与付费授权分开记录。
 
 ## 选风格与拍法
 
