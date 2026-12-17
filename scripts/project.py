@@ -70,6 +70,12 @@ def check(data):
     fps = Fraction(str(data["fps"]))
     require(fps > 0, "帧率须为正")
     end = natural(data["frames"], "目标帧数", 1)
+    limit = data.get("brief", {}).get("max_segment_seconds")
+    if limit is None:
+        print("模型时长上限待核实，不能据此提交生成")
+    else:
+        limit = Fraction(str(limit))
+        require(limit > 0, "模型单段时长上限须为正")
     for name in ("shots", "segments"):
         cursor = 0
         ids = set()
@@ -81,7 +87,8 @@ def check(data):
             natural(stop, key)
             require(start == cursor and start < stop, f"{key} 空隙、重叠或区间无效，应从 {cursor} 开始")
             if name == "segments":
-                require(stop-start <= 15*fps, f"{key} 超过 15 秒")
+                if limit is not None:
+                    require(stop-start <= limit*fps, f"{key} 超过 {limit} 秒")
                 for shot, a, b in data["shots"]:
                     if a < stop and start < b:
                         require(shot in items[key]["deps"], f"{key} 未关联 {shot}")
